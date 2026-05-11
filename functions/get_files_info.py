@@ -29,9 +29,12 @@ def get_files_info(working_dir, directory='.'):
 
 
         contents = os.listdir(target)
-        response = f"Results for '{directory} directory'\n"
+        response = f"""Results for '{directory} directory'
+        """
         for item in contents:
-            contents += f"{item}: file_size={os.path.getsize(os.path.normpath(os.path.join(target, item)))}, is_dir={os.path.isdir(os.path.normpath(os.path.join(target, item)))}\n"
-        return contents
+            response += f"""{item}: file_size={os.path.getsize(os.path.normpath(os.path.join(target, item)))}, is_dir={os.path.isdir(os.path.normpath(os.path.join(target, item)))}
+            """
+        return response
     except Exception as e:
+
         return f"Error: {e}\n"

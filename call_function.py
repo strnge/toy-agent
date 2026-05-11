@@ -21,8 +21,8 @@ def call_function(function_call, verbose=False):
             role="tool",
             parts=[
                 types.Part.from_function_response(
-                    name=function_name,
-                    response={"error": f"Unknown function: {function_name}"},
+                    name=function_call.name,
+                    response={"error": f"Unknown function: {function_call.name}"},
                 )
             ],
         )
@@ -35,7 +35,7 @@ def call_function(function_call, verbose=False):
         role="tool",
         parts=[
             types.Part.from_function_response(
-                name=function_name,
+                name=function_call.name,
                 response={"result": result},
             )
         ],

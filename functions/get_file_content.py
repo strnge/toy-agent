@@ -16,10 +16,10 @@ schema_get_file_content = types.FunctionDeclaration(
     ),
 )
 
-def get_file_content(working_dir, file_path):
+def get_file_content(directory, file_path):
     try:
         content = ""
-        working_directory_abs = os.path.abspath(working_dir)
+        working_directory_abs = os.path.abspath(directory)
         target = os.path.normpath(os.path.join(working_directory_abs, file_path))
         target_valid = os.path.commonpath([working_directory_abs, target]) == working_directory_abs
         if not target_valid:
