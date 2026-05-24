@@ -21,7 +21,10 @@ schema_write_file = types.FunctionDeclaration(
 
 def write_file(working_dir, file_path, content):
     try:
+        print(file_path)
         working_directory_abs = os.path.abspath(working_dir)
+        print(working_dir)
+        print(working_directory_abs)
         target = os.path.normpath(os.path.join(working_directory_abs, file_path))
         target_valid = os.path.commonpath([working_directory_abs, target]) == working_directory_abs
         if not target_valid:

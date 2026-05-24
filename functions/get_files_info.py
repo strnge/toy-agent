@@ -23,17 +23,15 @@ def get_files_info(working_dir, directory='.'):
         target_valid = os.path.commonpath([working_directory_abs, target]) == working_directory_abs
 
         if not target_valid:
-            return f'Error: Cannot list "{target}" as it is outside the permitted working directory'
+            return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
         if not os.path.isdir(target):
             return f"Error: {target} is not a directory"
 
 
         contents = os.listdir(target)
-        response = f"""Results for '{directory} directory'
-        """
+        response = f"Results for '{directory} directory' "
         for item in contents:
-            response += f"""{item}: file_size={os.path.getsize(os.path.normpath(os.path.join(target, item)))}, is_dir={os.path.isdir(os.path.normpath(os.path.join(target, item)))}
-            """
+            response += f"'{item}': file_size={os.path.getsize(os.path.normpath(os.path.join(target, item)))}, is_dir={os.path.isdir(os.path.normpath(os.path.join(target, item)))} "
         return response
     except Exception as e:
 

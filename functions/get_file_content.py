@@ -4,7 +4,7 @@ from google.genai import types
 
 schema_get_file_content = types.FunctionDeclaration(
     name="get_file_content",
-    description="Provides content of specified file in the working",
+    description="Provides content of specified file in the working directory. Should always be used when asked for the content of a specific file.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
@@ -16,10 +16,10 @@ schema_get_file_content = types.FunctionDeclaration(
     ),
 )
 
-def get_file_content(directory, file_path):
+def get_file_content(working_dir, file_path):
     try:
         content = ""
-        working_directory_abs = os.path.abspath(directory)
+        working_directory_abs = os.path.abspath(working_dir)
         target = os.path.normpath(os.path.join(working_directory_abs, file_path))
         target_valid = os.path.commonpath([working_directory_abs, target]) == working_directory_abs
         if not target_valid:
